@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل الكتاب - مكتبتي</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .book-details-page {
+            padding: 60px 0;
+        }
+        
+        .breadcrumb {
+            margin-bottom: 30px;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .book-details-container {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 40px;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+        
+        @media (max-width: 992px) {
+            .book-details-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .book-images {
+            position: sticky;
+            top: 100px;
+        }
+        
+        .main-image {
+            height: 500px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .main-image i {
+            font-size: 120px;
+            color: rgba(255,255,255,0.9);
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+        
+        .book-badges {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .badge {
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .badge.discount {
+            background: var(--accent-color);
+        }
+        
+        .badge.featured {
+            background: var(--warning-color);
+        }
+        
+        .badge.new {
+            background: var(--success-color);
+        }
+        
+        .book-info-section {
+            padding-top: 10px;
+        }
+        
+        .book-title {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--text-color);
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        
+        .book-author {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .book-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f8f9fa;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-light);
+        }
+        
+        .meta-item i {
+            color: var(--primary-color);
+        }
+        
+        .book-rating-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .rating-stars {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 20px;
+            color: #ffc107;
+        }
+        
+        .rating-text {
+            color: var(--text-color);
+            font-weight: 600;
+        }
+        
+        .rating-count {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        .book-description {
+            margin-bottom: 30px;
+        }
+        
+        .book-description h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+        
+        .book-description p {
+            color: var(--text-color);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+        
+        .book-specs {
+            margin-bottom: 30px;
+        }
+        
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        @media (max-width: 576px) {
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f8f9fa;
+        }
+        
+        .spec-label {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+        
+        .spec-value {
+            color: var(--text-color);
+            font-weight: 600;
+        }
+        
+        .price-section {
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .price-display {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .original-price {
+            font-size: 24px;
+            color: var(--text-light);
+            text-decoration: line-through;
+        }
+        
+        .current-price {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+        
+        .discount-percentage {
+            background: var(--accent-color);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        
+        .stock-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: var(--border-radius-sm);
+        }
+        
+        .stock-status.in-stock {
+            color: var(--success-color);
+            background: rgba(76, 201, 240, 0.1);
+        }
+        
+        .stock-status.low-stock {
+            color: var(--warning-color);
+            background: rgba(248, 150, 30, 0.1);
+        }
+        
+        .book-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .book-actions .btn {
+            flex: 1;
+            padding: 18px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quantity-btn {
+            width: 45px;
+            height: 45px;
+            border: 2px solid #e9ecef;
+            background: white;
+            border-radius: var(--border-radius-sm);
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .quantity-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .quantity-input {
+            width: 70px;
+            height: 45px;
+            border: 2px solid #e9ecef;
+            border-radius: var(--border-radius-sm);
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .social-share {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-top: 20px;
+            border-top: 2px solid #f8f9fa;
+        }
+        
+        .share-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            transition: var(--transition);
+        }
+        
+        .share-btn.facebook { background: #3b5998; }
+        .share-btn.twitter { background: #1da1f2; }
+        .share-btn.whatsapp { background: #25d366; }
+        
+        .share-btn:hover {
+            transform: translateY(-3px);
+        }
+        
+        .related-books {
+            margin-top: 60px;
+        }
+        
+        .section-header {
+            margin-bottom: 30px;
+        }
+        
+        .section-header h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-color);
+        }
+        
+        .reviews-section {
+            margin-top: 60px;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+        
+        .reviews-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .add-review-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .review-item {
+            padding: 25px 0;
+            border-bottom: 1px solid #f8f9fa;
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .reviewer-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .reviewer-name {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .review-date {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        .review-content {
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .review-modal {
+            display: none;
+        }
+        
+        .review-modal .modal-content {
+            max-width: 500px;
+        }
+        
+        .review-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: var(--border-radius-sm);
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .review-form textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .rating-input {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 5px;
+            margin: 15px 0;
+        }
+        
+        .rating-input input {
+            display: none;
+        }
+        
+        .rating-input label {
+            font-size: 30px;
+            color: #ddd;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .rating-input input:checked ~ label,
+        .rating-input label:hover,
+        .rating-input label:hover ~ label {
+            color: #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html" style="color: inherit; text-decoration: none; display: flex; align-items: center; gap: 15px;">
+                    <i class="fas fa-book-open"></i>
+                    <h1>مكتبتي</h1>
+                </a>
+            </div>
+            
+            <div class="nav-search">
+                <input type="text" id="searchInput" placeholder="ابحث عن كتاب أو مؤلف...">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <div class="nav-icons">
+                <a href="index.html" id="homeBtn">
+                    <i class="fas fa-home"></i>
+                </a>
+                <a href="#" id="userBtn">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="cart.html" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="nav-menu">
+            <a href="index.html">
+                <i class="fas fa-home"></i> الرئيسية
+            </a>
+            <a href="books.html">
+                <i class="fas fa-book"></i> جميع الكتب
+            </a>
+            <a href="categories.html">
+                <i class="fas fa-list"></i> الفئات
+            </a>
+            <a href="offers.html">
+                <i class="fas fa-tags"></i> العروض
+            </a>
+            <a href="best-sellers.html">
+                <i class="fas fa-chart-line"></i> الأكثر مبيعاً
+            </a>
+        </div>
+    </nav>
+    
+    <!-- المحتوى الرئيسي -->
+    <main class="container book-details-page">
+        <!-- مسار التنقل -->
+        <div class="breadcrumb">
+            <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a> / 
+            <a href="books.html">جميع الكتب</a> / 
+            <a href="categories.html">برمجة وتقنية</a> / 
+            <span>تفاصيل الكتاب</span>
+        </div>
+        
+        <!-- تفاصيل الكتاب -->
+        <div class="book-details-container">
+            <div class="book-images">
+                <div class="main-image">
+                    <i class="fas fa-book"></i>
+                    <div class="book-badges">
+                        <div class="badge discount">
+                            <i class="fas fa-tag"></i> خصم 25%
+                        </div>
+                        <div class="badge featured">
+                            <i class="fas fa-star"></i> مميز
+                        </div>
+                        <div class="badge new">
+                            <i class="fas fa-bolt"></i> جديد
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="book-info-section">
+                <h1 class="book-title">تعلم JavaScript من الصفر إلى الإحتراف</h1>
+                
+                <div class="book-author">
+                    <i class="fas fa-user-edit"></i>
+                    <span>بواسطة: <a href="author.html" style="color: var(--primary-color); text-decoration: none;">أحمد محمد</a></span>
+                </div>
+                
+                <div class="book-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-layer-group"></i>
+                        <span>الفئة: <a href="books.html?category=programming" style="color: var(--primary-color); text-decoration: none;">برمجة وتقنية</a></span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>سنة النشر: 2023</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-file-alt"></i>
+                        <span>الصفحات: 450</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-language"></i>
+                        <span>اللغة: العربية</span>
+                    </div>
+                </div>
+                
+                <div class="book-rating-section">
+                    <div class="rating-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div>
+                        <div class="rating-text">4.8 من 5</div>
+                        <div class="rating-count">(128 تقييم)</div>
+                    </div>
+                </div>
+                
+                <div class="book-description">
+                    <h3>وصف الكتاب</h3>
+                    <p>
+                        كتاب شامل لتعلم لغة JavaScript من الصفر حتى مستوى الإحتراف. يغطي الكتاب جميع المفاهيم الأساسية والمتقدمة في JavaScript، بدءاً من المتغيرات والدوال ووصولاً إلى البرمجة الكائنية والـ APIs المتقدمة.
+                    </p>
+                    <p>
+                        يحتوي الكتاب على أمثلة عملية ومشاريع حقيقية تساعدك على تطبيق ما تتعلمه. كما يتضمن فصولاً خاصة بأحدث تقنيات JavaScript مثل ES6+، Async/Await، وبناء تطبيقات الويب الحديثة.
+                    </p>
+                </div>
+                
+                <div class="book-specs">
+                    <h3 style="margin-bottom: 20px;">مواصفات الكتاب</h3>
+                    <div class="specs-grid">
+                        <div class="spec-item">
+                            <span class="spec-label">الناشر:</span>
+                            <span class="spec-value">دار النشر التقنية</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">الوزن:</span>
+                            <span class="spec-value">800 جرام</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">الأبعاد:</span>
+                            <span class="spec-value">17 × 24 سم</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">الغلاف:</span>
+                            <span class="spec-value">غلاف مقوى</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">الرقم الدولي:</span>
+                            <span class="spec-value">978-9921-445-21-1</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">الطبعة:</span>
+                            <span class="spec-value">الطبعة الثالثة</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="price-section">
+                    <div class="price-display">
+                        <div>
+                            <div class="original-price">60 ر.س</div>
+                            <div class="current-price">45 ر.س</div>
+                        </div>
+                        <div class="discount-percentage">وفر 25%</div>
+                    </div>
+                    
+                    <div class="stock-status in-stock">
+                        <i class="fas fa-check-circle"></i>
+                        <span>متوفر في المخزون</span>
+                    </div>
+                    
+                    <div class="quantity-selector">
+                        <span style="font-weight: 600; color: var(--text-color);">الكمية:</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus">-</button>
+                            <input type="text" class="quantity-input" value="1" readonly>
+                            <button class="quantity-btn plus">+</button>
+                        </div>
+                        <span style="color: var(--text-light); font-size: 14px;">بقي 48 نسخة فقط</span>
+                    </div>
+                    
+                    <div class="book-actions">
+                        <button class="btn btn-primary add-to-cart-btn">
+                            <i class="fas fa-cart-plus"></i> أضف إلى السلة
+                        </button>
+                        <button class="btn btn-accent buy-now-btn">
+                            <i class="fas fa-bolt"></i> شراء الآن
+                        </button>
+                        <button class="btn btn-secondary wishlist-btn">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="social-share">
+                        <span style="font-weight: 600; color: var(--text-color);">شارك الكتاب:</span>
+                        <a href="#" class="share-btn facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="share-btn twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="share-btn whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- كتب ذات صلة -->
+        <div class="related-books">
+            <div class="section-header">
+                <h2>كتب ذات صلة</h2>
+            </div>
+            <div class="books-grid" id="relatedBooks">
+                <!-- سيتم ملؤها من JavaScript -->
+            </div>
+        </div>
+        
+        <!-- قسم التقييمات -->
+        <div class="reviews-section">
+            <div class="reviews-header">
+                <h2 style="font-size: 24px; color: var(--text-color);">
+                    <i class="fas fa-star"></i> تقييمات العملاء (128)
+                </h2>
+                <button class="btn btn-primary add-review-btn" id="addReviewBtn">
+                    <i class="fas fa-plus"></i> أضف تقييمك
+                </button>
+            </div>
+            
+            <div class="review-item">
+                <div class="review-header">
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">م</div>
+                        <div>
+                            <div class="reviewer-name">محمد العلي</div>
+                            <div class="review-date">منذ 3 أيام</div>
+                        </div>
+                    </div>
+                    <div class="rating-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="review-content">
+                    كتاب رائع جداً للمبتدئين والمحترفين. الشرح واضح والأمثلة عملية. أنصح به بشدة لكل من يريد تعلم JavaScript.
+                </div>
+            </div>
+            
+            <div class="review-item">
+                <div class="review-header">
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">س</div>
+                        <div>
+                            <div class="reviewer-name">سارة القحطاني</div>
+                            <div class="review-date">منذ أسبوع</div>
+                        </div>
+                    </div>
+                    <div class="rating-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                </div>
+                <div class="review-content">
+                    الكتاب جيد جداً، لكن أتمنى إضافة المزيد من الأمثلة على المشاريع الكبيرة. بشكل عام ممتاز.
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- نموذج إضافة تقييم -->
+    <div class="modal review-modal" id="reviewModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 style="text-align: center; margin-bottom: 30px; color: var(--primary-color);">
+                <i class="fas fa-star"></i> أضف تقييمك
+            </h2>
+            <form id="reviewForm" class="review-form">
+                <div class="form-group">
+                    <label for="reviewRating">التقييم</label>
+                    <div class="rating-input">
+                        <input type="radio" id="star5" name="rating" value="5">
+                        <label for="star5"><i class="fas fa-star"></i></label>
+                        <input type="radio" id="star4" name="rating" value="4">
+                        <label for="star4"><i class="fas fa-star"></i></label>
+                        <input type="radio" id="star3" name="rating" value="3">
+                        <label for="star3"><i class="fas fa-star"></i></label>
+                        <input type="radio" id="star2" name="rating" value="2">
+                        <label for="star2"><i class="fas fa-star"></i></label>
+                        <input type="radio" id="star1" name="rating" value="1">
+                        <label for="star1"><i class="fas fa-star"></i></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reviewText">التعليق</label>
+                    <textarea id="reviewText" placeholder="شاركنا رأيك في هذا الكتاب..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-paper-plane"></i> نشر التقييم
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- التذييل -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>مكتبتي</h3>
+                    <p>أكبر موقع لبيع الكتب في العالم العربي</p>
+                </div>
+                <div class="footer-col">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                        <li><a href="books.html"><i class="fas fa-chevron-left"></i> جميع الكتب</a></li>
+                        <li><a href="categories.html"><i class="fas fa-chevron-left"></i> الفئات</a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-left"></i> اتصل بنا</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- الإشعارات -->
+    <div id="notification" class="notification"></div>
+    
+    <script src="db.js"></script>
+    <script>
+        // تطبيق صفحة تفاصيل الكتاب
+        class BookDetailsPage {
+            constructor() {
+                this.bookId = this.getBookIdFromURL();
+                this.quantity = 1;
+                this.initializeBookPage();
+            }
+            
+            getBookIdFromURL() {
+                const params = new URLSearchParams(window.location.search);
+                return params.get('id') || 1; // افتراضي الكتاب الأول
+            }
+            
+            async initializeBookPage() {
+                await bookStoreDB.init();
+                this.initUI();
+                await this.loadBookDetails();
+                this.loadRelatedBooks();
+                this.updateCartCount();
+                this.addEventListeners();
+                this.checkUserSession();
+            }
+            
+            initUI() {
+                this.elements = {
+                    quantityInput: document.querySelector('.quantity-input'),
+                    minusBtn: document.querySelector('.quantity-btn.minus'),
+                    plusBtn: document.querySelector('.quantity-btn.plus'),
+                    addToCartBtn: document.querySelector('.add-to-cart-btn'),
+                    buyNowBtn: document.querySelector('.buy-now-btn'),
+                    wishlistBtn: document.querySelector('.wishlist-btn'),
+                    addReviewBtn: document.getElementById('addReviewBtn'),
+                    reviewModal: document.getElementById('reviewModal'),
+                    closeModal: document.querySelector('.review-modal .close-modal'),
+                    reviewForm: document.getElementById('reviewForm'),
+                    relatedBooks: document.getElementById('relatedBooks'),
+                    cartBtn: document.getElementById('cartBtn'),
+                    menuToggle: document.getElementById('menuToggle'),
+                    navMenu: document.querySelector('.nav-menu')
+                };
+            }
+            
+            async loadBookDetails() {
+                try {
+                    const transaction = bookStoreDB.db.transaction(['books'], 'readonly');
+                    const store = transaction.objectStore('books');
+                    const getRequest = store.get(parseInt(this.bookId));
+                    
+                    getRequest.onsuccess = () => {
+                        const book = getRequest.result;
+                        if (book) {
+                            this.updateBookUI(book);
+                        }
+                    };
+                    
+                } catch (error) {
+                    console.error('خطأ في تحميل تفاصيل الكتاب:', error);
+                }
+            }
+            
+            updateBookUI(book) {
+                // تحديث عنوان الصفحة
+                document.title = `${book.title} - مكتبتي`;
+                
+                // تحديث عنوان الكتاب
+                const titleElement = document.querySelector('.book-title');
+                if (titleElement) titleElement.textContent = book.title;
+                
+                // تحديث المؤلف
+                const authorElement = document.querySelector('.book-author span');
+                if (authorElement) authorElement.innerHTML = `بواسطة: <a href="author.html" style="color: var(--primary-color); text-decoration: none;">${book.author}</a>`;
+                
+                // تحديث الوصف
+                const descriptionElement = document.querySelector('.book-description p');
+                if (descriptionElement) descriptionElement.textContent = book.description;
+                
+                // تحديث التقييم
+                const ratingStars = document.querySelector('.rating-stars');
+                if (ratingStars) ratingStars.innerHTML = this.generateStarRating(book.rating);
+                
+                // تحديث السعر
+                const currentPrice = document.querySelector('.current-price');
+                const originalPrice = document.querySelector('.original-price');
+                const discountBadge = document.querySelector('.discount-percentage');
+                
+                if (currentPrice) currentPrice.textContent = `${book.price} ر.س`;
+                
+                if (book.originalPrice && originalPrice) {
+                    originalPrice.textContent = `${book.originalPrice} ر.س`;
+                    const discount = Math.round(((book.originalPrice - book.price) / book.originalPrice) * 100);
+                    if (discountBadge) discountBadge.textContent = `وفر ${discount}%`;
+                } else {
+                    if (originalPrice) originalPrice.style.display = 'none';
+                    if (discountBadge) discountBadge.style.display = 'none';
+                }
+                
+                // تحديث حالة المخزون
+                const stockStatus = document.querySelector('.stock-status');
+                const stockText = document.querySelector('.stock-status span');
+                
+                if (book.stock > 10) {
+                    stockStatus.className = 'stock-status in-stock';
+                    stockText.innerHTML = '<i class="fas fa-check-circle"></i> متوفر في المخزون';
+                } else if (book.stock > 0) {
+                    stockStatus.className = 'stock-status low-stock';
+                    stockText.innerHTML = `<i class="fas fa-exclamation-circle"></i> بقي ${book.stock} نسخة فقط`;
+                } else {
+                    stockStatus.className = 'stock-status';
+                    stockText.innerHTML = '<i class="fas fa-times-circle"></i> غير متوفر حالياً';
+                }
+                
+                // تحديث سنة النشر
+                const yearElement = document.querySelector('.book-meta .meta-item:nth-child(2) span');
+                if (yearElement) yearElement.textContent = `سنة النشر: ${book.publishedYear}`;
+                
+                // تحديث عدد الصفحات
+                const pagesElement = document.querySelector('.book-meta .meta-item:nth-child(3) span');
+                if (pagesElement) pagesElement.textContent = `الصفحات: ${book.pages || 450}`;
+            }
+            
+            async loadRelatedBooks() {
+                try {
+                    const books = await bookStoreDB.getAllBooks();
+                    const relatedBooks = books
+                        .filter(book => book.id !== parseInt(this.bookId))
+                        .slice(0, 4);
+                    
+                    this.displayRelatedBooks(relatedBooks);
+                } catch (error) {
+                    console.error('خطأ في تحميل الكتب ذات الصلة:', error);
+                }
+            }
+            
+            displayRelatedBooks(books) {
+                const container = this.elements.relatedBooks;
+                container.innerHTML = '';
+                
+                books.forEach(book => {
+                    const bookCard = this.createBookCard(book);
+                    container.appendChild(bookCard);
+                });
+            }
+            
+            createBookCard(book) {
+                const card = document.createElement('div');
+                card.className = 'book-card';
+                card.dataset.id = book.id;
+                
+                const discount = book.originalPrice ? 
+                    Math.round(((book.originalPrice - book.price) / book.originalPrice) * 100) : 0;
+                
+                card.innerHTML = `
+                    <div class="book-card-inner">
+                        <div class="book-front">
+                            <div class="book-image">
+                                <i class="fas fa-book"></i>
+                                ${discount > 0 ? `
+                                    <div class="discount-badge">
+                                        -${discount}%
+                                    </div>
+                                ` : ''}
+                            </div>
+                            <div class="book-info">
+                                <h3 class="book-title">${book.title}</h3>
+                                <p class="book-author">
+                                    <i class="fas fa-user-edit"></i> ${book.author}
+                                </p>
+                                <div class="book-price">
+                                    <div class="price">
+                                        ${book.originalPrice ? `
+                                            <span class="original-price">${book.originalPrice} ر.س</span>
+                                        ` : ''}
+                                        <span class="current-price">${book.price} ر.س</span>
+                                    </div>
+                                    <button class="add-to-cart">
+                                        <i class="fas fa-cart-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // حدث النقر على البطاقة
+                card.addEventListener('click', () => {
+                    window.location.href = `book-details.html?id=${book.id}`;
+                });
+                
+                // حدث إضافة للسلة
+                const addToCartBtn = card.querySelector('.add-to-cart');
+                addToCartBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.addToCart(book.id);
+                });
+                
+                return card;
+            }
+            
+            generateStarRating(rating) {
+                let stars = '';
+                const fullStars = Math.floor(rating);
+                const halfStar = rating % 1 >= 0.5;
+                
+                for (let i = 1; i <= 5; i++) {
+                    if (i <= fullStars) {
+                        stars += '<i class="fas fa-star"></i>';
+                    } else if (i === fullStars + 1 && halfStar) {
+                        stars += '<i class="fas fa-star-half-alt"></i>';
+                    } else {
+                        stars += '<i class="far fa-star"></i>';
+                    }
+                }
+                
+                return stars;
+            }
+            
+            addEventListeners() {
+                // التحكم في الكمية
+                this.elements.minusBtn.addEventListener('click', () => {
+                    if (this.quantity > 1) {
+                        this.quantity--;
+                        this.elements.quantityInput.value = this.quantity;
+                    }
+                });
+                
+                this.elements.plusBtn.addEventListener('click', () => {
+                    this.quantity++;
+                    this.elements.quantityInput.value = this.quantity;
+                });
+                
+                // إضافة إلى السلة
+                this.elements.addToCartBtn.addEventListener('click', () => {
+                    this.addToCart(this.bookId, this.quantity);
+                });
+                
+                // شراء الآن
+                this.elements.buyNowBtn.addEventListener('click', () => {
+                    this.addToCart(this.bookId, this.quantity);
+                    setTimeout(() => {
+                        window.location.href = 'cart.html';
+                    }, 500);
+                });
+                
+                // المفضلة
+                this.elements.wishlistBtn.addEventListener('click', () => {
+                    this.toggleWishlist();
+                });
+                
+                // إضافة تقييم
+                this.elements.addReviewBtn.addEventListener('click', () => {
+                    this.elements.reviewModal.style.display = 'flex';
+                });
+                
+                // إغلاق النافذة المنبثقة
+                this.elements.closeModal.addEventListener('click', () => {
+                    this.elements.reviewModal.style.display = 'none';
+                });
+                
+                // إرسال التقييم
+                this.elements.reviewForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.submitReview();
+                });
+                
+                // إغلاق النافذة بالنقر خارجها
+                window.addEventListener('click', (e) => {
+                    if (e.target === this.elements.reviewModal) {
+                        this.elements.reviewModal.style.display = 'none';
+                    }
+                });
+                
+                // القائمة المتحركة
+                this.elements.menuToggle.addEventListener('click', () => {
+                    this.elements.navMenu.classList.toggle('show');
+                });
+            }
+            
+            async addToCart(bookId, quantity = 1) {
+                if (!window.currentUser) {
+                    this.showNotification('يجب تسجيل الدخول أولاً', 'warning');
+                    return;
+                }
+                
+                try {
+                    const transaction = bookStoreDB.db.transaction(['books'], 'readonly');
+                    const store = transaction.objectStore('books');
+                    const getRequest = store.get(parseInt(bookId));
+                    
+                    getRequest.onsuccess = async () => {
+                        const book = getRequest.result;
+                        
+                        if (book.stock <= 0) {
+                            this.showNotification('هذا الكتاب غير متوفر حالياً', 'error');
+                            return;
+                        }
+                        
+                        const cartItems = await bookStoreDB.getCart(window.currentUser.id);
+                        const existingItem = cartItems.find(item => item.bookId === bookId);
+                        
+                        if (existingItem) {
+                            await bookStoreDB.updateCartItem(existingItem.id, {
+                                quantity: existingItem.quantity + quantity
+                            });
+                        } else {
+                            await bookStoreDB.addToCart({
+                                userId: window.currentUser.id,
+                                bookId: book.id,
+                                title: book.title,
+                                price: book.price,
+                                quantity: quantity,
+                                image: book.image,
+                                addedAt: new Date()
+                            });
+                        }
+                        
+                        this.updateCartCount();
+                        this.showNotification('تمت إضافة الكتاب إلى السلة بنجاح', 'success');
+                    };
+                    
+                } catch (error) {
+                    console.error('خطأ في إضافة الكتاب للسلة:', error);
+                    this.showNotification('حدث خطأ في إضافة الكتاب للسلة', 'error');
+                }
+            }
+            
+            async toggleWishlist() {
+                if (!window.currentUser) {
+                    this.showNotification('يجب تسجيل الدخول أولاً', 'warning');
+                    return;
+                }
+                
+                const wishlistBtn = this.elements.wishlistBtn;
+                const isActive = wishlistBtn.classList.contains('active');
+                
+                if (isActive) {
+                    wishlistBtn.classList.remove('active');
+                    wishlistBtn.innerHTML = '<i class="fas fa-heart"></i>';
+                    this.showNotification('تمت إزالة الكتاب من المفضلة', 'success');
+                } else {
+                    wishlistBtn.classList.add('active');
+                    wishlistBtn.innerHTML = '<i class="fas fa-heart" style="color: var(--accent-color);"></i>';
+                    this.showNotification('تمت إضافة الكتاب إلى المفضلة', 'success');
+                }
+            }
+            
+            async submitReview() {
+                if (!window.currentUser) {
+                    this.showNotification('يجب تسجيل الدخول أولاً', 'warning');
+                    return;
+                }
+                
+                const rating = document.querySelector('input[name="rating"]:checked');
+                const reviewText = document.getElementById('reviewText').value;
+                
+                if (!rating) {
+                    this.showNotification('يرجى اختيار تقييم', 'warning');
+                    return;
+                }
+                
+                if (!reviewText.trim()) {
+                    this.showNotification('يرجى كتابة تعليق', 'warning');
+                    return;
+                }
+                
+                this.showNotification('شكراً لتقييمك!', 'success');
+                this.elements.reviewModal.style.display = 'none';
+                this.elements.reviewForm.reset();
+            }
+            
+            async updateCartCount() {
+                if (!window.currentUser) {
+                    document.querySelector('.cart-count').textContent = '0';
+                    return;
+                }
+                
+                try {
+                    const cartItems = await bookStoreDB.getCart(window.currentUser.id);
+                    const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+                    document.querySelector('.cart-count').textContent = totalItems;
+                } catch (error) {
+                    console.error('خطأ في تحديث عدد السلة:', error);
+                }
+            }
+            
+            checkUserSession() {
+                const savedUser = localStorage.getItem('currentUser');
+                if (savedUser) {
+                    window.currentUser = JSON.parse(savedUser);
+                }
+            }
+            
+            showNotification(message, type = 'info') {
+                const notification = document.getElementById('notification');
+                notification.textContent = message;
+                notification.className = 'notification';
+                
+                switch(type) {
+                    case 'success':
+                        notification.classList.add('success');
+                        break;
+                    case 'error':
+                        notification.classList.add('error');
+                        break;
+                    case 'warning':
+                        notification.classList.add('warning');
+                        break;
+                }
+                
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+        }
+        
+        // تشغيل صفحة تفاصيل الكتاب
+        document.addEventListener('DOMContentLoaded', () => {
+            window.bookDetailsPage = new BookDetailsPage();
+        });
+    </script>
+</body>
+</html>

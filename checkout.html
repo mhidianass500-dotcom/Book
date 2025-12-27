@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدفع - مكتبتي</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .checkout-page {
+            padding: 40px 0;
+        }
+        
+        .checkout-header {
+            margin-bottom: 30px;
+        }
+        
+        .checkout-header h1 {
+            font-size: 32px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+        }
+        
+        @media (max-width: 992px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .checkout-form {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+        }
+        
+        .form-section h2 {
+            font-size: 22px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .payment-method {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-method:hover {
+            border-color: var(--secondary-color);
+        }
+        
+        .payment-method.selected {
+            border-color: var(--secondary-color);
+            background-color: #f0f8ff;
+        }
+        
+        .payment-method input {
+            margin-left: 15px;
+        }
+        
+        .payment-method .icon {
+            font-size: 24px;
+            margin-left: 15px;
+            color: var(--secondary-color);
+        }
+        
+        .payment-details {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: var(--border-radius);
+            display: none;
+        }
+        
+        .order-summary-container {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 100px;
+        }
+        
+        .order-summary-container h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .order-summary-items {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        
+        .order-summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        
+        .order-summary-costs {
+            margin-top: 20px;
+        }
+        
+        .cost-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+        }
+        
+        .cost-row.total {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-color);
+            border-top: 2px solid var(--primary-color);
+            margin-top: 10px;
+            padding-top: 15px;
+        }
+        
+        .checkout-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .checkout-actions .btn {
+            flex: 1;
+            padding: 15px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .order-confirmation {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .confirmation-icon {
+            font-size: 80px;
+            color: var(--success-color);
+            margin-bottom: 20px;
+        }
+        
+        .confirmation-message {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .order-details {
+            background: #f9f9f9;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin: 30px 0;
+            text-align: right;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        
+        .shipping-info {
+            background: #f0f8ff;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin: 20px 0;
+            text-align: right;
+        }
+        
+        .shipping-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .confirmation-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        .order-note {
+            color: #666;
+            font-size: 14px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html" style="color: inherit; text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-book-open"></i>
+                    <h1>مكتبتي</h1>
+                </a>
+            </div>
+            
+            <div class="nav-icons">
+                <a href="index.html" id="homeBtn">
+                    <i class="fas fa-home"></i>
+                </a>
+                <a href="cart.html" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- المحتوى الرئيسي -->
+    <main class="container checkout-page">
+        <div class="checkout-header">
+            <h1><i class="fas fa-credit-card"></i> إتمام الطلب</h1>
+        </div>
+        
+        <form id="checkoutForm" class="checkout-container">
+            <div class="checkout-form">
+                <div class="form-section">
+                    <h2><i class="fas fa-user"></i> معلومات العميل</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">الاسم الكامل *</label>
+                            <input type="text" id="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف *</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h2><i class="fas fa-map-marker-alt"></i> عنوان الشحن</h2>
+                    
+                    <div class="form-group">
+                        <label for="address">العنوان التفصيلي *</label>
+                        <textarea id="address" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">المدينة *</label>
+                            <input type="text" id="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="country">الدولة *</label>
+                            <select id="country" required>
+                                <option value="">اختر الدولة</option>
+                                <option value="السعودية">السعودية</option>
+                                <option value="الإمارات">الإمارات</option>
+                                <option value="مصر">مصر</option>
+                                <option value="الكويت">الكويت</option>
+                                <option value="عمان">عمان</option>
+                                <option value="البحرين">البحرين</option>
+                                <option value="قطر">قطر</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="postalCode">الرمز البريدي</label>
+                        <input type="text" id="postalCode">
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h2><i class="fas fa-credit-card"></i> طريقة الدفع</h2>
+                    
+                    <div class="payment-methods">
+                        <label class="payment-method">
+                            <input type="radio" name="paymentMethod" value="creditCard" required>
+                            <div class="icon"><i class="fas fa-credit-card"></i></div>
+                            <div>
+                                <strong>بطاقة ائتمانية</strong>
+                                <p style="font-size: 14px; color: #666; margin-top: 5px;">دفع آمن عبر البطاقة</p>
+                            </div>
+                        </label>
+                        
+                        <label class="payment-method">
+                            <input type="radio" name="paymentMethod" value="cash" required>
+                            <div class="icon"><i class="fas fa-money-bill-wave"></i></div>
+                            <div>
+                                <strong>الدفع عند الاستلام</strong>
+                                <p style="font-size: 14px; color: #666; margin-top: 5px;">ادفع عند استلام الطلب</p>
+                            </div>
+                        </label>
+                        
+                        <label class="payment-method">
+                            <input type="radio" name="paymentMethod" value="bankTransfer" required>
+                            <div class="icon"><i class="fas fa-university"></i></div>
+                            <div>
+                                <strong>تحويل بنكي</strong>
+                                <p style="font-size: 14px; color: #666; margin-top: 5px;">تحويل إلى حسابنا البنكي</p>
+                            </div>
+                        </label>
+                    </div>
+                    
+                    <div id="cardDetails" class="payment-details">
+                        <div class="form-group">
+                            <label for="cardNumber">رقم البطاقة *</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiryDate">تاريخ الانتهاء *</label>
+                                <input type="text" id="expiryDate" placeholder="MM/YY">
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV *</label>
+                                <input type="text" id="cvv" placeholder="123">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="checkout-actions">
+                    <button type="button" id="backToCartBtn" class="btn btn-secondary">
+                        <i class="fas fa-arrow-right"></i> العودة للسلة
+                    </button>
+                    <button type="submit" id="placeOrderBtn" class="btn btn-primary">
+                        <i class="fas fa-check-circle"></i> تأكيد الطلب
+                    </button>
+                </div>
+            </div>
+            
+            <div class="order-summary-container">
+                <h2><i class="fas fa-receipt"></i> ملخص الطلب</h2>
+                
+                <div class="order-summary-items" id="orderSummary">
+                    <!-- سيتم ملؤها من JavaScript -->
+                </div>
+                
+                <div class="order-summary-costs">
+                    <div class="cost-row">
+                        <span>المجموع الفرعي</span>
+                        <span id="subtotal">0 ر.س</span>
+                    </div>
+                    <div class="cost-row">
+                        <span>الشحن</span>
+                        <span id="shipping">0 ر.س</span>
+                    </div>
+                    <div class="cost-row">
+                        <span>الضريبة (15%)</span>
+                        <span id="tax">0 ر.س</span>
+                    </div>
+                    <div class="cost-row total">
+                        <span>الإجمالي</span>
+                        <span id="total">0 ر.س</span>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </main>
+    
+    <!-- التذييل -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>مكتبتي</h3>
+                    <p>دفع آمن وسريع</p>
+                </div>
+                <div class="footer-col">
+                    <h3>سياسة الدفع</h3>
+                    <ul>
+                        <li><a href="#">دفع آمن</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                        <li><a href="#">شروط الاستخدام</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="db.js"></script>
+    <script src="checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبتي - أكبر موقع لبيع الكتب عربياً</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html" style="color: inherit; text-decoration: none; display: flex; align-items: center; gap: 15px;">
+                    <i class="fas fa-book-open"></i>
+                    <h1>مكتبتي</h1>
+                </a>
+            </div>
+            
+            <div class="nav-search">
+                <input type="text" id="searchInput" placeholder="ابحث عن كتاب أو مؤلف...">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <div class="nav-icons">
+                <a href="#" id="userBtn">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="cart.html" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <a href="admin.html" id="adminBtn" class="admin-only" style="display: none;">
+                    <i class="fas fa-cog"></i>
+                </a>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="nav-menu">
+            <a href="#" class="active" data-category="all">
+                <i class="fas fa-home"></i> الرئيسية
+            </a>
+            <a href="#" data-category="programming">
+                <i class="fas fa-laptop-code"></i> برمجة وتقنية
+            </a>
+            <a href="#" data-category="literature">
+                <i class="fas fa-book-reader"></i> أدب وروايات
+            </a>
+            <a href="#" data-category="science">
+                <i class="fas fa-flask"></i> علوم
+            </a>
+            <a href="#" data-category="history">
+                <i class="fas fa-landmark"></i> تاريخ
+            </a>
+            <a href="#" data-category="children">
+                <i class="fas fa-child"></i> كتب أطفال
+            </a>
+            <a href="#" data-category="offers">
+                <i class="fas fa-tags"></i> العروض الخاصة
+            </a>
+        </div>
+    </nav>
+    
+    <!-- نموذج تسجيل الدخول -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 style="text-align: center; margin-bottom: 30px; color: var(--primary-color);">
+                <i class="fas fa-user-circle"></i> تسجيل الدخول
+            </h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i> البريد الإلكتروني
+                    </label>
+                    <input type="email" id="email" required placeholder="example@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> كلمة المرور
+                    </label>
+                    <input type="password" id="password" required placeholder="أدخل كلمة المرور">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </button>
+                <button type="button" id="registerBtn" class="btn btn-secondary" style="width: 100%; margin-top: 10px;">
+                    <i class="fas fa-user-plus"></i> إنشاء حساب جديد
+                </button>
+            </form>
+            <div id="adminLoginHint" style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: var(--border-radius-sm); text-align: center; font-size: 14px; color: var(--text-light);">
+                <p><i class="fas fa-info-circle"></i> لتسجيل الدخول كمسؤول، استخدم:<br>
+                <strong>admin@example.com</strong> / <strong>admin123</strong></p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- المحتوى الرئيسي -->
+    <main class="container">
+        <!-- قسم العروض البطولي -->
+        <section class="hero">
+            <div class="hero-slider">
+                <div class="slide active">
+                    <div class="slide-content">
+                        <h2>رحلتك إلى عالم المعرفة تبدأ من هنا</h2>
+                        <p>اكتشف آلاف الكتب في جميع المجالات بخصومات تصل إلى 50%</p>
+                        <a href="#" class="btn btn-accent btn-large">
+                            <i class="fas fa-shopping-bag"></i> ابدأ التسوق الآن
+                        </a>
+                    </div>
+                </div>
+                <div class="slide">
+                    <div class="slide-content">
+                        <h2>أحدث إصدارات الكتب التقنية</h2>
+                        <p>كن أول من يحصل على أحدث كتب البرمجة والتقنية</p>
+                        <a href="#" class="btn btn-accent btn-large">
+                            <i class="fas fa-bolt"></i> استعرض الجديد
+                        </a>
+                    </div>
+                </div>
+                <div class="slide">
+                    <div class="slide-content">
+                        <h2>عرض الصيف الكبير</h2>
+                        <p>خصومات حصرية على جميع الكتب لمدة محدودة</p>
+                        <a href="#" class="btn btn-accent btn-large">
+                            <i class="fas fa-fire"></i> استفد من العرض
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="slider-arrow slider-prev">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <button class="slider-arrow slider-next">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            
+            <div class="slider-controls">
+                <span class="slider-dot active"></span>
+                <span class="slider-dot"></span>
+                <span class="slider-dot"></span>
+            </div>
+        </section>
+        
+        <!-- العروض الخاصة -->
+        <section class="container">
+            <div class="section-header">
+                <h2><span class="gradient-text">عروض مميزة</span></h2>
+                <p>استفد من أفضل العروض والخصومات الحصرية</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card" style="background: linear-gradient(45deg, #ff9a9e, #fad0c4);">
+                    <i class="fas fa-fire"></i>
+                    <h3 style="color: white;">خصم الصيف</h3>
+                    <p style="color: rgba(255,255,255,0.9);">وفر حتى 50%</p>
+                </div>
+                <div class="category-card" style="background: linear-gradient(45deg, #a1c4fd, #c2e9fb);">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3 style="color: white;">عرض الطلاب</h3>
+                    <p style="color: rgba(255,255,255,0.9);">خصم خاص 30%</p>
+                </div>
+                <div class="category-card" style="background: linear-gradient(45deg, #ffecd2, #fcb69f);">
+                    <i class="fas fa-bolt"></i>
+                    <h3 style="color: white;">عرض سريع</h3>
+                    <p style="color: rgba(255,255,255,0.9);">شحن مجاني</p>
+                </div>
+                <div class="category-card" style="background: linear-gradient(45deg, #84fab0, #8fd3f4);">
+                    <i class="fas fa-gift"></i>
+                    <h3 style="color: white;">هدايا مجانية</h3>
+                    <p style="color: rgba(255,255,255,0.9);">مع كل طلب</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- قسم الكتب المميزة -->
+        <section class="featured">
+            <div class="section-header">
+                <h2><span class="gradient-text">الكتب المميزة</span></h2>
+                <p>أفضل الكتب التي نوصي بها هذا الشهر</p>
+            </div>
+            <div class="books-grid" id="featuredBooks">
+                <!-- سيتم ملؤها بالكتب المميزة من JS -->
+            </div>
+        </section>
+        
+        <!-- قسم الفئات -->
+        <section class="categories">
+            <div class="section-header">
+                <h2><span class="gradient-text">فئات الكتب</span></h2>
+                <p>استكشف مجموعتنا الواسعة من الفئات</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card" data-category="programming">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>برمجة وتقنية</h3>
+                    <p>أكثر من 500 كتاب</p>
+                </div>
+                <div class="category-card" data-category="literature">
+                    <i class="fas fa-book-reader"></i>
+                    <h3>أدب وروايات</h3>
+                    <p>أكثر من 300 كتاب</p>
+                </div>
+                <div class="category-card" data-category="science">
+                    <i class="fas fa-flask"></i>
+                    <h3>علوم</h3>
+                    <p>أكثر من 200 كتاب</p>
+                </div>
+                <div class="category-card" data-category="history">
+                    <i class="fas fa-landmark"></i>
+                    <h3>تاريخ</h3>
+                    <p>أكثر من 150 كتاب</p>
+                </div>
+                <div class="category-card" data-category="children">
+                    <i class="fas fa-child"></i>
+                    <h3>كتب أطفال</h3>
+                    <p>أكثر من 100 كتاب</p>
+                </div>
+                <div class="category-card" data-category="offers">
+                    <i class="fas fa-tags"></i>
+                    <h3>العروض الخاصة</h3>
+                    <p>خصومات تصل إلى 70%</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- قسم جميع الكتب -->
+        <section class="all-books">
+            <div class="section-header">
+                <h2><span class="gradient-text">جميع الكتب</span></h2>
+                <p>تصفح مكتبتنا الكاملة من الكتب</p>
+            </div>
+            
+            <div class="section-controls" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <span style="font-weight: 600; color: var(--text-color);">
+                        <i class="fas fa-filter"></i> ترتيب حسب:
+                    </span>
+                    <select id="sortSelect" style="padding: 10px 15px; border: 2px solid #e9ecef; border-radius: var(--border-radius-sm); background: white; font-family: 'Cairo', sans-serif; font-size: 15px; color: var(--text-color); min-width: 200px;">
+                        <option value="newest">الأحدث أولاً</option>
+                        <option value="oldest">الأقدم أولاً</option>
+                        <option value="price-low">السعر: من الأقل للأعلى</option>
+                        <option value="price-high">السعر: من الأعلى للأقل</option>
+                        <option value="name">حسب الاسم</option>
+                    </select>
+                </div>
+                
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span id="booksCount" style="color: var(--text-light);">
+                        <i class="fas fa-book"></i> <span id="count">0</span> كتاب
+                    </span>
+                </div>
+            </div>
+            
+            <div class="books-grid" id="allBooks">
+                <!-- سيتم ملؤها بجميع الكتب من JS -->
+            </div>
+            
+            <div class="pagination">
+                <button id="prevPage" disabled>
+                    <i class="fas fa-chevron-right"></i> السابق
+                </button>
+                <span id="pageInfo" style="color: var(--text-color); font-weight: 600;">الصفحة 1 من 5</span>
+                <button id="nextPage">
+                    التالي <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+        </section>
+        
+        <!-- قسم المميزات -->
+        <section style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); padding: 80px 0; border-radius: var(--border-radius); margin: 80px 0;">
+            <div class="container">
+                <div class="section-header" style="color: white;">
+                    <h2>لماذا تختار مكتبتي؟</h2>
+                    <p style="color: rgba(255,255,255,0.9);">نقدم لك أفضل تجربة تسوق للكتب</p>
+                </div>
+                
+                <div class="categories-grid" style="margin-top: 50px;">
+                    <div class="category-card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); color: white;">
+                        <i class="fas fa-shipping-fast" style="color: white;"></i>
+                        <h3 style="color: white;">شحن سريع</h3>
+                        <p>توصيل خلال 2-3 أيام عمل</p>
+                    </div>
+                    <div class="category-card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); color: white;">
+                        <i class="fas fa-shield-alt" style="color: white;"></i>
+                        <h3 style="color: white;">دفع آمن</h3>
+                        <p>مدفوعات مشفرة وآمنة</p>
+                    </div>
+                    <div class="category-card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); color: white;">
+                        <i class="fas fa-headset" style="color: white;"></i>
+                        <h3 style="color: white;">دعم فني</h3>
+                        <p>دعم على مدار الساعة</p>
+                    </div>
+                    <div class="category-card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); color: white;">
+                        <i class="fas fa-undo-alt" style="color: white;"></i>
+                        <h3 style="color: white;">إرجاع سهل</h3>
+                        <p>إرجاع خلال 30 يوم</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- التذييل -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>مكتبتي</h3>
+                    <p>أكبر موقع لبيع الكتب في العالم العربي، نقدم لك مجموعة واسعة من الكتب في جميع المجالات بأفضل الأسعار.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> جميع الكتب</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> العروض الخاصة</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> من نحن</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>خدماتنا</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> الشحن والتوصيل</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> سياسة الإرجاع</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> الأسئلة الشائعة</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> الدعم الفني</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> شروط الاستخدام</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>اتصل بنا</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>الرياض، المملكة العربية السعودية</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+966 123 456 789</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@maktabati.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>الأحد - الخميس: 9 صباحاً - 10 مساءً</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2023 مكتبتي. جميع الحقوق محفوظة.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa" title="Visa"></i>
+                    <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+                    <i class="fab fa-cc-paypal" title="PayPal"></i>
+                    <i class="fab fa-cc-apple-pay" title="Apple Pay"></i>
+                    <i class="fab fa-cc-amazon-pay" title="Amazon Pay"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- الإشعارات -->
+    <div id="notification" class="notification"></div>
+    
+    <script src="db.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

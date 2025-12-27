@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>العروض الخاصة - مكتبتي</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .offers-page {
+            padding: 60px 0;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .page-header h1 {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--text-color);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .page-header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+        
+        .page-header p {
+            font-size: 18px;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 20px auto 0;
+        }
+        
+        .featured-offer {
+            background: linear-gradient(45deg, var(--accent-color), #ff6b9d);
+            border-radius: var(--border-radius);
+            padding: 50px;
+            margin-bottom: 40px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .featured-offer::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .offer-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+        
+        .offer-badge {
+            display: inline-block;
+            background: white;
+            color: var(--accent-color);
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .offer-title {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+        
+        .offer-description {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .timer-item {
+            text-align: center;
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: var(--border-radius-sm);
+            min-width: 80px;
+        }
+        
+        .timer-number {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+        
+        .timer-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .offer-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .offer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .offer-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+        }
+        
+        .offer-card-header {
+            padding: 30px 30px 20px;
+            text-align: center;
+        }
+        
+        .offer-card-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .offer-card-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+        
+        .offer-card-description {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        
+        .offer-card-content {
+            padding: 0 30px 30px;
+        }
+        
+        .offer-books {
+            margin-top: 20px;
+        }
+        
+        .offer-book-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: var(--border-radius-sm);
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+        
+        .offer-book-item:hover {
+            background: #e9ecef;
+            transform: translateX(-5px);
+        }
+        
+        .offer-book-image {
+            width: 60px;
+            height: 80px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .offer-book-info {
+            flex: 1;
+        }
+        
+        .offer-book-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+        
+        .offer-book-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .original-price {
+            font-size: 14px;
+            color: var(--text-light);
+            text-decoration: line-through;
+        }
+        
+        .discounted-price {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+        
+        .discount-tag {
+            background: var(--accent-color);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        
+        .offer-actions {
+            padding: 30px;
+            text-align: center;
+            border-top: 2px solid #f8f9fa;
+        }
+        
+        .section-header {
+            margin-bottom: 40px;
+        }
+        
+        .section-header h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-color);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+        
+        .countdown-overlay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            color: var(--accent-color);
+            z-index: 2;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .flash-sale {
+            border: 3px solid var(--accent-color);
+            animation: pulse-border 2s infinite;
+        }
+        
+        @keyframes pulse-border {
+            0% { border-color: var(--accent-color); }
+            50% { border-color: #ff6b9d; }
+            100% { border-color: var(--accent-color); }
+        }
+        
+        .discount-banner {
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: white;
+            padding: 20px;
+            border-radius: var(--border-radius-sm);
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+        }
+        
+        .coupon-code {
+            background: white;
+            color: var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 800;
+            margin-top: 10px;
+            display: inline-block;
+            border: 2px dashed var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .featured-offer {
+                padding: 30px 20px;
+            }
+            
+            .offer-title {
+                font-size: 28px;
+            }
+            
+            .timer {
+                flex-wrap: wrap;
+            }
+            
+            .offers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html" style="color: inherit; text-decoration: none; display: flex; align-items: center; gap: 15px;">
+                    <i class="fas fa-book-open"></i>
+                    <h1>مكتبتي</h1>
+                </a>
+            </div>
+            
+            <div class="nav-search">
+                <input type="text" id="searchInput" placeholder="ابحث عن كتاب أو مؤلف...">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <div class="nav-icons">
+                <a href="index.html" id="homeBtn">
+                    <i class="fas fa-home"></i>
+                </a>
+                <a href="#" id="userBtn">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="cart.html" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="nav-menu">
+            <a href="index.html">
+                <i class="fas fa-home"></i> الرئيسية
+            </a>
+            <a href="books.html">
+                <i class="fas fa-book"></i> جميع الكتب
+            </a>
+            <a href="categories.html">
+                <i class="fas fa-list"></i> الفئات
+            </a>
+            <a href="offers.html" class="active">
+                <i class="fas fa-tags"></i> العروض
+            </a>
+            <a href="best-sellers.html">
+                <i class="fas fa-chart-line"></i> الأكثر مبيعاً
+            </a>
+        </div>
+    </nav>
+    
+    <!-- المحتوى الرئيسي -->
+    <main class="container offers-page">
+        <div class="page-header">
+            <h1><span class="gradient-text">العروض الخاصة</span></h1>
+            <p>استفد من أفضل العروض والخصومات الحصرية لفترة محدودة</p>
+        </div>
+        
+        <!-- العرض المميز -->
+        <div class="featured-offer">
+            <div class="offer-content">
+                <div class="offer-badge">
+                    <i class="fas fa-fire"></i> عرض خاص
+                </div>
+                <h2 class="offer-title">خصم الصيف الكبير</h2>
+                <p class="offer-description">وفر حتى 50% على آلاف الكتب في جميع الفئات</p>
+                
+                <div class="timer">
+                    <div class="timer-item">
+                        <div class="timer-number" id="days">00</div>
+                        <div class="timer-label">أيام</div>
+                    </div>
+                    <div class="timer-item">
+                        <div class="timer-number" id="hours">00</div>
+                        <div class="timer-label">ساعات</div>
+                    </div>
+                    <div class="timer-item">
+                        <div class="timer-number" id="minutes">00</div>
+                        <div class="timer-label">دقائق</div>
+                    </div>
+                    <div class="timer-item">
+                        <div class="timer-number" id="seconds">00</div>
+                        <div class="timer-label">ثواني</div>
+                    </div>
+                </div>
+                
+                <a href="#offers" class="btn btn-large" style="background: white; color: var(--accent-color);">
+                    <i class="fas fa-arrow-left"></i> استعرض العروض
+                </a>
+            </div>
+        </div>
+        
+        <!-- كود الخصم -->
+        <div class="discount-banner">
+            <div>
+                <i class="fas fa-tag"></i> استخدم الكود واحصل على خصم إضافي 15%
+                <div class="coupon-code">SUMMER2023</div>
+            </div>
+        </div>
+        
+        <!-- جميع العروض -->
+        <div id="offers">
+            <div class="section-header">
+                <h2>جميع العروض</h2>
+            </div>
+            
+            <div class="offers-grid">
+                <!-- عرض البرمجة -->
+                <div class="offer-card flash-sale">
+                    <div class="countdown-overlay">
+                        <i class="fas fa-bolt"></i> عرض سريع
+                    </div>
+                    <div class="offer-card-header">
+                        <div class="offer-card-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3 class="offer-card-title">خصم البرمجة</h3>
+                        <p class="offer-card-description">
+                            خصم 40% على جميع كتب البرمجة والتقنية
+                        </p>
+                    </div>
+                    <div class="offer-card-content">
+                        <div class="offer-books">
+                            <div class="offer-book-item">
+                                <div class="offer-book-image">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <div class="offer-book-info">
+                                    <div class="offer-book-title">تعلم JavaScript من الصفر</div>
+                                    <div class="offer-book-price">
+                                        <span class="original-price">60 ر.س</span>
+                                        <span class="discounted-price">45 ر.س</span>
+                                        <span class="discount-tag">-25%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="offer-book-item">
+                                <div class="offer-book-image">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <div class="offer-book-info">
+                                    <div class="offer-book-title">بايثون للجميع</div>
+                                    <div class="offer-book-price">
+                                        <span class="original-price">55 ر.س</span>
+                                        <span class="discounted-price">40 ر.س</span>
+                                        <span class="discount-tag">-27%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="offer-actions">
+                        <a href="books.html?category=programming" class="btn btn-primary">
+                            <i class="fas fa-arrow-left"></i> استعرض الفئة
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- عرض الطلاب -->
+                <div class="offer-card">
+                    <div class="offer-card-header">
+                        <div class="offer-card-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="offer-card-title">عرض الطلاب</h3>
+                        <p class="offer-card-description">
+                            خصم خاص 30% للطلاب على الكتب التعليمية
+                        </p>
+                    </div>
+                    <div class="offer-card-content">
+                        <div class="offer-books">
+                            <div class="offer-book-item">
+                                <div class="offer-book-image">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <div class="offer-book-info">
+                                    <div class="offer-book-title">الرياضيات المتقدمة</div>
+                                    <div class="offer-book-price">
+                                        <span class="original-price">70 ر.س</span>
+                                        <span class="discounted-price">49 ر.س</span>
+                                        <span class="discount-tag">-30%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="offer-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-user-graduate"></i> احصل على الخصم
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- عرض الشحن -->
+                <div class="offer-card">
+                    <div class="offer-card-header">
+                        <div class="offer-card-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <h3 class="offer-card-title">شحن مجاني</h3>
+                        <p class="offer-card-description">
+                            شحن مجاني على جميع الطلبات فوق 100 ريال
+                        </p>
+                    </div>
+                    <div class="offer-card-content">
+                        <div class="offer-books">
+                            <div class="offer-book-item">
+                                <div class="offer-book-image">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <div class="offer-book-info">
+                                    <div class="offer-book-title">على جميع الكتب</div>
+                                    <div class="offer-book-price">
+                                        <span class="discounted-price">شحن مجاني</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="offer-actions">
+                        <a href="books.html" class="btn btn-primary">
+                            <i class="fas fa-shopping-cart"></i> تسوق الآن
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- عرض الهدايا -->
+                <div class="offer-card">
+                    <div class="offer-card-header">
+                        <div class="offer-card-icon">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <h3 class="offer-card-title">هدايا مجانية</h3>
+                        <p class="offer-card-description">
+                            احصل على هدايا مجانية مع كل طلب فوق 150 ريال
+                        </p>
+                    </div>
+                    <div class="offer-card-content">
+                        <div class="offer-books">
+                            <div class="offer-book-item">
+                                <div class="offer-book-image">
+                                    <i class="fas fa-bookmark"></i>
+                                </div>
+                                <div class="offer-book-info">
+                                    <div class="offer-book-title">علامات كتب</div>
+                                    <div class="offer-book-price">
+                                        <span class="discounted-price">مجانية</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="offer-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-gift"></i> تعرف على الهدايا
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- عرض الأعمال -->
+                <div class="offer-card">
+                    <div class="offer-card-header">
+                        <div class="offer-card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="offer-card-title">خصم الأعمال</h3>
+                        <p class="offer-card-description">
+                            خصم 35% على كتب الأعمال والاقتصاد
+                        </p>
+                    </div>
+                    <div class="offer-actions">
+                        <a href="books.html?category=business" class="btn btn-primary">
+                            <i class="fas fa-arrow-left"></i> استعرض الفئة
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- عرض الأطفال -->
+                <div class="offer-card">
+                    <div class="offer-card-header">
+                        <div class="offer-card-icon">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <h3 class="offer-card-title">عرض الأطفال</h3>
+                        <p class="offer-card-description">
+                            خصم 25% على كتب الأطفال والقصص التعليمية
+                        </p>
+                    </div>
+                    <div class="offer-actions">
+                        <a href="books.html?category=children" class="btn btn-primary">
+                            <i class="fas fa-arrow-left"></i> استعرض الفئة
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- كتب مخفضة -->
+        <div style="margin-top: 60px;">
+            <div class="section-header">
+                <h2>كتب مخفضة</h2>
+            </div>
+            <div class="books-grid" id="discountedBooks">
+                <!-- سيتم ملؤها من JavaScript -->
+            </div>
+        </div>
+    </main>
+    
+    <!-- التذييل -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>مكتبتي</h3>
+                    <p>أكبر موقع لبيع الكتب في العالم العربي</p>
+                </div>
+                <div class="footer-col">
+                    <h3>العروض</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> عروض البرمجة</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> عروض الطلاب</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> شحن مجاني</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> عروض الأطفال</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>الدعم</h3>
+                    <ul>
+                        <li><a href="contact.html"><i class="fas fa-chevron-left"></i> اتصل بنا</a></li>
+                        <li><a href="faq.html"><i class="fas fa-chevron-left"></i> الأسئلة الشائعة</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> سياسة العروض</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="db.js"></script>
+    <script>
+        // تطبيق صفحة العروض
+        class OffersPage {
+            constructor() {
+                this.initializeOffersPage();
+            }
+            
+            async initializeOffersPage() {
+                await bookStoreDB.init();
+                this.initUI();
+                this.loadDiscountedBooks();
+                this.updateCartCount();
+                this.startCountdown();
+                this.addEventListeners();
+                this.checkUserSession();
+            }
+            
+            initUI() {
+                this.elements = {
+                    days: document.getElementById('days'),
+                    hours: document.getElementById('hours'),
+                    minutes: document.getElementById('minutes'),
+                    seconds: document.getElementById('seconds'),
+                    discountedBooks: document.getElementById('discountedBooks'),
+                    cartBtn: document.getElementById('cartBtn'),
+                    menuToggle: document.getElementById('menuToggle'),
+                    navMenu: document.querySelector('.nav-menu')
+                };
+            }
+            
+            async loadDiscountedBooks() {
+                try {
+                    const books = await bookStoreDB.getAllBooks();
+                    const discountedBooks = books
+                        .filter(book => book.originalPrice && book.originalPrice > book.price)
+                        .slice(0, 4);
+                    
+                    this.displayDiscountedBooks(discountedBooks);
+                } catch (error) {
+                    console.error('خطأ في تحميل الكتب المخفضة:', error);
+                }
+            }
+            
+            displayDiscountedBooks(books) {
+                const container = this.elements.discountedBooks;
+                container.innerHTML = '';
+                
+                books.forEach(book => {
+                    const bookCard = this.createBookCard(book);
+                    container.appendChild(bookCard);
+                });
+            }
+            
+            createBookCard(book) {
+                const card = document.createElement('div');
+                card.className = 'book-card';
+                card.dataset.id = book.id;
+                
+                const discount = Math.round(((book.originalPrice - book.price) / book.originalPrice) * 100);
+                
+                card.innerHTML = `
+                    <div class="book-card-inner">
+                        <div class="book-front">
+                            <div class="book-image">
+                                <i class="fas fa-book"></i>
+                                <div class="discount-badge pulse">
+                                    <i class="fas fa-tag"></i> -${discount}%
+                                </div>
+                            </div>
+                            <div class="book-info">
+                                <h3 class="book-title">${book.title}</h3>
+                                <p class="book-author">
+                                    <i class="fas fa-user-edit"></i> ${book.author}
+                                </p>
+                                <div class="book-price">
+                                    <div class="price">
+                                        <span class="original-price">${book.originalPrice} ر.س</span>
+                                        <span class="current-price">${book.price} ر.س</span>
+                                    </div>
+                                    <button class="add-to-cart">
+                                        <i class="fas fa-cart-plus"></i> أضف للسلة
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // حدث النقر على البطاقة
+                card.addEventListener('click', () => {
+                    window.location.href = `book-details.html?id=${book.id}`;
+                });
+                
+                // حدث إضافة للسلة
+                const addToCartBtn = card.querySelector('.add-to-cart');
+                addToCartBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.addToCart(book.id);
+                });
+                
+                return card;
+            }
+            
+            startCountdown() {
+                // تعيين تاريخ انتهاء العرض (3 أيام من الآن)
+                const endDate = new Date();
+                endDate.setDate(endDate.getDate() + 3);
+                endDate.setHours(23, 59, 59, 999);
+                
+                const updateCountdown = () => {
+                    const now = new Date().getTime();
+                    const distance = endDate.getTime() - now;
+                    
+                    if (distance < 0) {
+                        this.elements.days.textContent = '00';
+                        this.elements.hours.textContent = '00';
+                        this.elements.minutes.textContent = '00';
+                        this.elements.seconds.textContent = '00';
+                        return;
+                    }
+                    
+                    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                    
+                    this.elements.days.textContent = days.toString().padStart(2, '0');
+                    this.elements.hours.textContent = hours.toString().padStart(2, '0');
+                    this.elements.minutes.textContent = minutes.toString().padStart(2, '0');
+                    this.elements.seconds.textContent = seconds.toString().padStart(2, '0');
+                };
+                
+                updateCountdown();
+                setInterval(updateCountdown, 1000);
+            }
+            
+            async addToCart(bookId) {
+                if (!window.currentUser) {
+                    this.showNotification('يجب تسجيل الدخول أولاً', 'warning');
+                    return;
+                }
+                
+                try {
+                    const transaction = bookStoreDB.db.transaction(['books'], 'readonly');
+                    const store = transaction.objectStore('books');
+                    const getRequest = store.get(parseInt(bookId));
+                    
+                    getRequest.onsuccess = async () => {
+                        const book = getRequest.result;
+                        
+                        const cartItems = await bookStoreDB.getCart(window.currentUser.id);
+                        const existingItem = cartItems.find(item => item.bookId === bookId);
+                        
+                        if (existingItem) {
+                            await bookStoreDB.updateCartItem(existingItem.id, {
+                                quantity: existingItem.quantity + 1
+                            });
+                        } else {
+                            await bookStoreDB.addToCart({
+                                userId: window.currentUser.id,
+                                bookId: book.id,
+                                title: book.title,
+                                price: book.price,
+                                quantity: 1,
+                                image: book.image,
+                                addedAt: new Date()
+                            });
+                        }
+                        
+                        this.updateCartCount();
+                        this.showNotification('تمت إضافة الكتاب إلى السلة بنجاح', 'success');
+                    };
+                    
+                } catch (error) {
+                    console.error('خطأ في إضافة الكتاب للسلة:', error);
+                    this.showNotification('حدث خطأ في إضافة الكتاب للسلة', 'error');
+                }
+            }
+            
+            async updateCartCount() {
+                if (!window.currentUser) {
+                    document.querySelector('.cart-count').textContent = '0';
+                    return;
+                }
+                
+                try {
+                    const cartItems = await bookStoreDB.getCart(window.currentUser.id);
+                    const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+                    document.querySelector('.cart-count').textContent = totalItems;
+                } catch (error) {
+                    console.error('خطأ في تحديث عدد السلة:', error);
+                }
+            }
+            
+            addEventListeners() {
+                // القائمة المتحركة
+                this.elements.menuToggle.addEventListener('click', () => {
+                    this.elements.navMenu.classList.toggle('show');
+                });
+                
+                // نسخ كود الخصم
+                const couponCode = document.querySelector('.coupon-code');
+                if (couponCode) {
+                    couponCode.addEventListener('click', () => {
+                        navigator.clipboard.writeText(couponCode.textContent);
+                        this.showNotification('تم نسخ كود الخصم', 'success');
+                    });
+                }
+            }
+            
+            checkUserSession() {
+                const savedUser = localStorage.getItem('currentUser');
+                if (savedUser) {
+                    window.currentUser = JSON.parse(savedUser);
+                }
+            }
+            
+            showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.className = 'notification';
+                notification.textContent = message;
+                
+                switch(type) {
+                    case 'success':
+                        notification.classList.add('success');
+                        break;
+                    case 'error':
+                        notification.classList.add('error');
+                        break;
+                    case 'warning':
+                        notification.classList.add('warning');
+                        break;
+                }
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.classList.add('show');
+                }, 100);
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => notification.remove(), 300);
+                }, 3000);
+            }
+        }
+        
+        // تشغيل صفحة العروض
+        document.addEventListener('DOMContentLoaded', () => {
+            window.offersPage = new OffersPage();
+        });
+    </script>
+</body>
+</html>
